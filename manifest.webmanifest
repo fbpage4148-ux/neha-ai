@@ -1,0 +1,9 @@
+{
+  "name": "NEHA Personal Assistant",
+  "short_name": "NEHA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d19",
+  "theme_color": "#080d19",
+  "description": "NEHA personal AI assistant prototype"
+}

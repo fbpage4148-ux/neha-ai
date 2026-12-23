@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="NEHA personal assistant prototype">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>NEHA</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark">✧</div>
+      <div><div class="brand">NEHA</div><div class="subbrand">PERSONAL INTELLIGENCE</div></div>
+      <span class="private">PRIVATE MODE</span>
+    </header>
+
+    <section id="home" class="screen active">
+      <div class="hero panel">
+        <div class="eyebrow">YOUR PERSONAL AI</div>
+        <h1>Hello, Biswajit.</h1>
+        <p>আমি Neha। আজ তোমাকে কীভাবে সাহায্য করতে পারি?</p>
+        <div class="orb"><span>✧</span></div>
+        <span class="ready">● AI INTERFACE READY</span>
+        <div class="hint"><b>Neha is ready</b><small>প্রশ্ন লিখে অথবা Voice Mode ব্যবহার করে কথা বলো।</small></div>
+      </div>
+      <h2>Assistant Features</h2>
+      <div class="feature-grid">
+        <button class="feature" data-go="chat"><span>◉</span><b>AI Chat</b><small>কথা বলো Neha-র সঙ্গে</small></button>
+        <button class="feature" data-go="vision"><span>▣</span><b>AI Vision</b><small>ক্যামেরায় দেখে বুঝবে</small></button>
+        <button class="feature" data-go="voice"><span>♫</span><b>Voice Mode</b><small>সরাসরি কথা বলবে</small></button>
+        <button class="feature" data-go="memory"><span>◈</span><b>Memory</b><small>ব্যক্তিগত স্মৃতি</small></button>
+      </div>
+      <div class="panel privacy">
+        <div class="privacy-head"><b>Privacy Center</b><span>⬡</span></div>
+        <p>Camera ও Microphone শুধু তোমার অনুমতিতে ব্যবহার হবে।</p>
+        <label class="switchline">Personal Memory <input id="memoryToggle" type="checkbox" checked></label>
+        <small id="memoryState">Memory is enabled on this prototype.</small>
+      </div>
+    </section>
+
+    <section id="vision" class="screen">
+      <div class="section-head"><div><div class="eyebrow">CAMERA MODULE</div><h1>NEHA VISION</h1></div><span class="private">YOUR CONTROL</span></div>
+      <div class="camera-box">
+        <video id="cameraPreview" autoplay playsinline muted></video>
+        <div id="cameraPlaceholder" class="camera-placeholder"><div class="camera-icon">⌾</div><b>Vision Standby</b><small>Camera permission দিলে এখানে লাইভ প্রিভিউ আসবে।</small></div>
+        <div class="camera-label" id="cameraLabel">CAMERA OFF</div>
+      </div>
+      <button id="cameraButton" class="primary full">Start Camera</button>
+      <div class="panel"><h2>Vision Capabilities</h2>
+        <div class="capability">◉ <span>মানুষ ও চলাফেরা শনাক্তকরণ</span></div>
+        <div class="capability">⌗ <span>Object Recognition</span></div>
+        <div class="capability">▤ <span>দোকানের পরিস্থিতি বিশ্লেষণ</span></div>
+        <div class="capability">☷ <span>দৃশ্য দেখে প্রশ্নের উত্তর</span></div>
+      </div>
+      <p class="note">এটি প্রথম প্রোটোটাইপ: ক্যামেরা প্রিভিউ কাজ করবে, কিন্তু AI দিয়ে দৃশ্য বিশ্লেষণ এখনো সংযুক্ত নয়। ক্যামেরা বন্ধ করতে Stop Camera চাপো।</p>
+    </section>
+
+    <section id="chat" class="screen">
+      <div class="eyebrow">PERSONAL CONVERSATION</div><h1>NEHA CHAT</h1>
+      <div id="chatLog" class="chat-log"><div class="bubble ai"><b>NEHA</b><br>হ্যালো! আমি তোমার Personal AI Assistant-এর প্রাথমিক প্রোটোটাইপ। কী জানতে চাও?</div></div>
+      <form id="chatForm" class="composer"><input id="chatInput" placeholder="Neha-কে কিছু জিজ্ঞেস করো..." autocomplete="off"><button aria-label="Send">➤</button></form>
+      <p class="note">এই সংস্করণে চ্যাট UI তৈরি হয়েছে। AI Brain/API পরের ধাপে সংযুক্ত করতে হবে।</p>
+    </section>
+
+    <section id="voice" class="screen">
+      <div class="eyebrow">VOICE INTERFACE</div><h1>NEHA VOICE</h1>
+      <div class="voice-panel panel"><div class="voice-orb">♫</div><h2 id="voiceTitle">Voice Assistant</h2><p id="voiceStatus">ভয়েস ফিচারটি তোমার অনুমতি নিয়ে চালু হবে।</p><button id="voiceButton" class="primary">Start Voice Demo</button></div>
+      <p class="note">এটি এখন UI ডেমো। আসল বাংলা voice conversation পরের ধাপে সংযুক্ত করা হবে।</p>
+    </section>
+
+    <section id="memory" class="screen">
+      <div class="eyebrow">PERSONAL CONTEXT</div><h1>YOUR MEMORY</h1>
+      <div class="panel"><div class="memory-icon">◈</div><h2>Personal Memory</h2><p>তোমার অনুমোদিত পছন্দ ও গুরুত্বপূর্ণ তথ্য ভবিষ্যতে মনে রাখার ব্যবস্থা এখানে থাকবে।</p><label class="switchline">Memory enabled <input id="memoryToggle2" type="checkbox" checked></label><p class="note">এই প্রোটোটাইপে সুইচটি শুধু ইন্টারফেসের অবস্থা বদলায়; এখনো কোনো ব্যক্তিগত তথ্য সার্ভারে সংরক্ষণ করে না।</p></div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav active" data-go="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav" data-go="chat"><span>◉</span><small>Chat</small></button>
+      <button class="nav" data-go="vision"><span>▣</span><small>Vision</small></button>
+      <button class="nav" data-go="voice"><span>♫</span><small>Voice</small></button>
+      <button class="nav" data-go="memory"><span>◈</span><small>Memory</small></button>
+    </nav>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
